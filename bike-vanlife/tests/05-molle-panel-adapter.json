@@ -1,0 +1,14 @@
+{
+  "entry": "molle-panel-adapter",
+  "params": {
+    "columns": 2,
+    "rows": 2,
+    "mount_type": "flashlight-clip",
+    "clip_diameter": 26.0
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

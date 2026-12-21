@@ -1,0 +1,14 @@
+{
+  "entry": "bike-outfront-mount",
+  "params": {
+    "bar_preset": "31.8",
+    "arm_length": 68.0,
+    "quarter_turn_head": true,
+    "action_cam_under": true
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

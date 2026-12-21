@@ -1,0 +1,374 @@
+{
+  "id": "bike-vanlife",
+  "name": "Bike & Vanlife",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Parametric cycling & campervan hardware: bike out-front handlebar mounts, 64 mm bottle cage adapters, Airline/L-track fittings, MOLLE/PALS panel mounts, and vanlife tube & cup clamps.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-bike-vanlife"
+  },
+  "runtime": {
+    "module": "bike-vanlife.wasm",
+    "commands": [
+      "inspect.measure",
+      "solid.box",
+      "solid.cylinder",
+      "solid.extrude",
+      "sketch.create",
+      "sketch.line",
+      "sketch.rectangle.rounded",
+      "sketch.rectangle.two_point",
+      "sketch.finish",
+      "view.fit",
+      "plugin.preview"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Bike & Vanlife",
+        "entries": [
+          "bike-outfront-mount",
+          "bottle-cage-adapter",
+          "airline-track-fitting",
+          "molle-panel-adapter",
+          "van-tube-clamp"
+        ],
+        "icon": "icons/bike-vanlife.svg"
+      }
+    ],
+    "entries": [
+      {
+        "name": "bike-outfront-mount",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Bike Handlebar Out-Front Mount",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create mount",
+          "x-solidcraft-icon": "icons/bike-outfront-mount.svg",
+          "properties": {
+            "bar_preset": {
+              "type": "string",
+              "title": "Handlebar standard",
+              "enum": [
+                "31.8",
+                "35.0",
+                "25.4",
+                "22.2",
+                "custom"
+              ],
+              "default": "31.8",
+              "x-solidcraft-section": "Handlebar"
+            },
+            "bar_diameter": {
+              "type": "number",
+              "title": "Handlebar diameter",
+              "default": 31.8,
+              "minimum": 18.0,
+              "maximum": 40.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Handlebar",
+              "x-solidcraft-visible-when": {
+                "field": "bar_preset",
+                "eq": "custom"
+              }
+            },
+            "arm_length": {
+              "type": "number",
+              "title": "Forward reach",
+              "default": 68.0,
+              "minimum": 42.0,
+              "maximum": 115.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Extension"
+            },
+            "clamp_width": {
+              "type": "number",
+              "title": "Clamp width",
+              "default": 14.0,
+              "minimum": 10.0,
+              "maximum": 24.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Extension"
+            },
+            "quarter_turn_head": {
+              "type": "boolean",
+              "title": "Quarter-turn computer disc",
+              "default": true,
+              "x-solidcraft-section": "Accessories"
+            },
+            "action_cam_under": {
+              "type": "boolean",
+              "title": "Bottom 3-prong action-cam mount",
+              "default": true,
+              "x-solidcraft-section": "Accessories"
+            }
+          }
+        }
+      },
+      {
+        "name": "bottle-cage-adapter",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Bottle Cage 64 mm Adapter",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create adapter",
+          "x-solidcraft-icon": "icons/bottle-cage-adapter.svg",
+          "properties": {
+            "style": {
+              "type": "string",
+              "title": "Adapter style",
+              "enum": [
+                "offset-shift",
+                "dual-side",
+                "bar-clamp"
+              ],
+              "default": "offset-shift",
+              "x-solidcraft-section": "Layout"
+            },
+            "offset_mm": {
+              "type": "number",
+              "title": "Shift / side offset",
+              "default": 32.0,
+              "minimum": 15.0,
+              "maximum": 80.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Layout"
+            },
+            "tube_diameter": {
+              "type": "number",
+              "title": "Frame tube diameter",
+              "default": 34.9,
+              "minimum": 22.0,
+              "maximum": 60.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Frame fit"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Plate thickness",
+              "default": 6.5,
+              "minimum": 4.5,
+              "maximum": 12.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Frame fit"
+            }
+          }
+        }
+      },
+      {
+        "name": "airline-track-fitting",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Airline / L-Track Fitting",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create fitting",
+          "x-solidcraft-icon": "icons/airline-track-fitting.svg",
+          "properties": {
+            "style": {
+              "type": "string",
+              "title": "Top attachment",
+              "enum": [
+                "tie-down-loop",
+                "j-hook",
+                "mount-plate"
+              ],
+              "default": "tie-down-loop",
+              "x-solidcraft-section": "Style"
+            },
+            "stud_count": {
+              "type": "integer",
+              "title": "L-track studs (25 mm pitch)",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 3,
+              "x-solidcraft-section": "Track fit"
+            },
+            "stud_diameter": {
+              "type": "number",
+              "title": "Stud base diameter",
+              "default": 19.0,
+              "minimum": 16.0,
+              "maximum": 21.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Track fit"
+            },
+            "neck_width": {
+              "type": "number",
+              "title": "Slot neck width",
+              "default": 10.0,
+              "minimum": 8.0,
+              "maximum": 12.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Track fit"
+            },
+            "rail_lip_thickness": {
+              "type": "number",
+              "title": "Rail lip thickness",
+              "default": 4.0,
+              "minimum": 2.5,
+              "maximum": 7.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Track fit"
+            }
+          }
+        }
+      },
+      {
+        "name": "molle-panel-adapter",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "MOLLE / PALS Panel Mount",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create mount",
+          "x-solidcraft-icon": "icons/molle-panel-adapter.svg",
+          "properties": {
+            "columns": {
+              "type": "integer",
+              "title": "PALS columns (38.1 mm)",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 4,
+              "x-solidcraft-section": "Grid"
+            },
+            "rows": {
+              "type": "integer",
+              "title": "PALS rows (25.4 mm)",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 3,
+              "x-solidcraft-section": "Grid"
+            },
+            "mount_type": {
+              "type": "string",
+              "title": "Front attachment",
+              "enum": [
+                "clip-plate",
+                "flashlight-clip",
+                "gear-hook"
+              ],
+              "default": "clip-plate",
+              "x-solidcraft-section": "Attachment"
+            },
+            "clip_diameter": {
+              "type": "number",
+              "title": "Tool / flashlight diameter",
+              "default": 26.0,
+              "minimum": 14.0,
+              "maximum": 45.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Attachment",
+              "x-solidcraft-visible-when": {
+                "field": "mount_type",
+                "eq": "flashlight-clip"
+              }
+            },
+            "panel_thickness": {
+              "type": "number",
+              "title": "Panel / webbing thickness",
+              "default": 3.5,
+              "minimum": 1.8,
+              "maximum": 8.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Panel fit"
+            },
+            "plate_thickness": {
+              "type": "number",
+              "title": "Adapter plate thickness",
+              "default": 4.5,
+              "minimum": 3.0,
+              "maximum": 8.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Panel fit"
+            }
+          }
+        }
+      },
+      {
+        "name": "van-tube-clamp",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Vanlife Tube & Cup Clamp",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create clamp",
+          "x-solidcraft-icon": "icons/van-tube-clamp.svg",
+          "properties": {
+            "tube_diameter": {
+              "type": "number",
+              "title": "Tube / pole diameter",
+              "default": 25.0,
+              "minimum": 16.0,
+              "maximum": 65.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Tube"
+            },
+            "clamp_width": {
+              "type": "number",
+              "title": "Clamp width",
+              "default": 22.0,
+              "minimum": 12.0,
+              "maximum": 45.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Tube"
+            },
+            "wall_thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 4.5,
+              "minimum": 3.0,
+              "maximum": 10.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Tube"
+            },
+            "mount_style": {
+              "type": "string",
+              "title": "Mount style",
+              "enum": [
+                "flat-base",
+                "dual-90",
+                "cup-ring"
+              ],
+              "default": "cup-ring",
+              "x-solidcraft-section": "Mount"
+            },
+            "cup_diameter": {
+              "type": "number",
+              "title": "Cup / bottle ID",
+              "default": 76.0,
+              "minimum": 55.0,
+              "maximum": 105.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Mount",
+              "x-solidcraft-visible-when": {
+                "field": "mount_style",
+                "eq": "cup-ring"
+              }
+            },
+            "bolt_size": {
+              "type": "string",
+              "title": "Clamp bolt",
+              "enum": [
+                "m4",
+                "m5",
+                "m6"
+              ],
+              "default": "m5",
+              "x-solidcraft-section": "Mount"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

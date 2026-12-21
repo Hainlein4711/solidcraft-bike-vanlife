@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Bike &amp; Vanlife</title>
+  <circle cx="20" cy="40" r="10" fill="#b9ddf8" stroke="#34465b" stroke-width="2.55"/>
+  <circle cx="46" cy="40" r="10" fill="#b9ddf8" stroke="#34465b" stroke-width="2.55"/>
+  <path d="M20 40 L31 24 L42 24 L46 40 M31 24 L36 40 L20 40" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="31" cy="24" r="3.5" fill="#328bd3" stroke="#34465b" stroke-width="2.55"/>
+</svg>

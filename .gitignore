@@ -1,0 +1,6 @@
+crate/target/
+bike-vanlife/bike-vanlife.wasm
+bike-vanlife.zip
+bike-vanlife-*.zip
+SHA256SUMS.txt
+out/

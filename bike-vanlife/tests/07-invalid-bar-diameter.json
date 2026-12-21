@@ -1,0 +1,11 @@
+{
+  "entry": "bike-outfront-mount",
+  "params": {
+    "bar_preset": "custom",
+    "bar_diameter": 38.0,
+    "arm_length": 42.0
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

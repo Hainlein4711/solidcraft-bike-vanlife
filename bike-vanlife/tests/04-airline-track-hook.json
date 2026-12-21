@@ -1,0 +1,12 @@
+{
+  "entry": "airline-track-fitting",
+  "params": {
+    "style": "j-hook",
+    "stud_count": 2
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

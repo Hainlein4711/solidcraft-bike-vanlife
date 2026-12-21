@@ -1,0 +1,13 @@
+{
+  "entry": "bottle-cage-adapter",
+  "params": {
+    "style": "offset-shift",
+    "offset_mm": 32.0,
+    "tube_diameter": 34.9
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}
