@@ -16,6 +16,10 @@ Requires SolidCraft 0.68.0 or newer.
 | MOLLE mount | **MOLLE / PALS Panel Mount** | Rigid 1–4 × 1–3 PALS (`38.1 × 25.4 mm`) plate with rear hook tabs as a utility plate, C-clip holder, or gear hook |
 | Tube & cup clamp | **Vanlife Tube & Cup Clamp** | Split `16–65 mm` pipe/pole clamp with flat mount, 90° dual clamp, or bottle/cup holder ring |
 
+## In SolidCraft
+
+![Bike & Vanlife in SolidCraft](images/in-app.png)
+
 ## Previews
 
 | | |
