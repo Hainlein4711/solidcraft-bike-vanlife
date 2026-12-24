@@ -34,8 +34,12 @@ pub fn steps(r: &Request, ox: f64) -> Vec<Step> {
 
     let body_len = f64::from(r.stud_count.saturating_sub(1)) * PITCH + r.stud_diameter + 14.0;
     let flange_w = if r.style == "mount-plate" { 34.0 } else { 22.0 };
+    let first_stud_x = ox + r.stud_diameter * 0.5 + 7.0;
+    // The locking pin drops into the round track hole half a pitch from a stud: in the middle
+    // between two, right of the middle one of three, and beside a single one, whose flange is longer.
+    let pin_x = first_stud_x + PITCH * if r.stud_count == 3 { 1.5 } else { 0.5 };
+    let body_len = if r.stud_count == 1 { pin_x - ox + 19.0 } else { body_len };
     let cx = ox + body_len * 0.5;
-    let first_stud_x = cx - f64::from(r.stud_count.saturating_sub(1)) * PITCH * 0.5;
 
     let flange = Block::centred(cx, 0.0, body_len, flange_w, flange_z0, flange_z1);
     let mut s = vec![block_step(0, true, "Airline Track Fitting", &flange, "union")];
@@ -65,7 +69,7 @@ pub fn steps(r: &Request, ox: f64) -> Vec<Step> {
 
     match r.style.as_str() {
         "tie-down-loop" => {
-            let arch_span = (body_len - 12.0).max(26.0);
+            let arch_span = if r.stud_count == 1 { body_len - 3.0 } else { body_len - 12.0 };
             let leg_w = 8.0;
             let top_z = flange_z1 + 18.0;
             for dx in [-arch_span * 0.5 + leg_w * 0.5, arch_span * 0.5 - leg_w * 0.5] {
@@ -106,12 +110,12 @@ pub fn steps(r: &Request, ox: f64) -> Vec<Step> {
         }
     }
 
-    // Center locking pin bore
+    // Locking pin bore
     s.push(cylinder_step(
         0,
         false,
         "",
-        [cx, 0.0, -common::OVERRUN],
+        [pin_x, 0.0, -common::OVERRUN],
         6.2,
         flange_z1 + 2.0 * common::OVERRUN,
         None,
@@ -126,5 +130,38 @@ pub fn reply(r: &Request, name: &str) -> Value {
         "body": name,
         "style": r.style,
         "stud_count": r.stud_count,
+        "notes": ["For light gear only. A printed fitting must not secure loads or people in a moving vehicle."],
     })
+}
+
+#[cfg(test)]
+mod function_tests {
+    use super::*;
+    use crate::probe::{Model, X, Z};
+
+    /// The locking pin drops into the round track hole half a pitch away from every stud.
+    #[test]
+    fn pin_sits_between_the_studs() {
+        for style in ["tie-down-loop", "j-hook", "mount-plate"] {
+            for count in 1..=3 {
+                for diameter in [16.0, 19.0, 21.0] {
+                    let p = json!({"style": style, "stud_count": count, "stud_diameter": diameter});
+                    let r = request(&p).unwrap();
+                    let m = Model::new(&steps(&r, 0.0), 0);
+                    // Studs are widest at z = 1; the pin bore is the only gap in the flange at mid height.
+                    let studs = m.runs([-1.0, 7.0, 1.0], X, 200.0);
+                    assert_eq!(studs.len(), count, "{p}");
+                    let flange = 4.5 + r.rail_lip_thickness + 2.75;
+                    let gaps = m.gaps([-1.0, 0.0, flange], X, 200.0);
+                    assert_eq!(gaps.len(), 1, "{p}: {gaps:?}");
+                    let pin = (gaps[0].0 + gaps[0].1) / 2.0;
+                    let nearest = studs.iter().map(|(a, b)| ((a + b) / 2.0 - pin).abs()).fold(f64::MAX, f64::min);
+                    assert!((nearest - 12.5).abs() < 0.05, "{p}: pin {nearest} mm from the nearest stud");
+                    let walls = m.runs([-1.0, 0.0, flange], X, 200.0);
+                    assert!(walls.iter().all(|(a, b)| b - a >= 4.0), "{p}: thin flange at the pin {walls:?}");
+                    assert!(m.clear([pin - 1.0, 0.0, -1.0], Z, flange + 6.0), "{p}: pin bore blocked");
+                }
+            }
+        }
+    }
 }

@@ -8,6 +8,7 @@ pub struct Request {
     pub arm_length: f64,
     pub clamp_width: f64,
     pub quarter_turn_head: bool,
+    pub socket_slots: String,
     pub action_cam_under: bool,
 }
 
@@ -38,6 +39,7 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
         arm_length,
         clamp_width: common::number(params, "clamp_width", 14.0, (10.0, 24.0))?,
         quarter_turn_head: common::boolean(params, "quarter_turn_head", true)?,
+        socket_slots: common::choice(params, "socket_slots", "across", &["across", "along"])?,
         action_cam_under: common::boolean(params, "action_cam_under", true)?,
     })
 }
@@ -92,19 +94,26 @@ pub fn steps(r: &Request, ox: f64) -> Vec<Step> {
     ));
 
     if r.quarter_turn_head {
-        // Raised quarter-turn socket ring + twin bayonet tabs
-        s.push(cylinder_step(
-            0,
-            false,
-            "",
-            [head_x, 0.0, arm_top],
-            26.0,
-            3.2,
-            None,
-            "union",
-        ));
-        let bay = Block::centred(head_x, 0.0, 31.0, 7.5, arm_top, arm_top + 3.2);
-        s.push(block_step(0, false, "", &bay, "union"));
+        // Socket for a quarter-turn cleat: an opening with two entry slots, a wider cavity below the
+        // lip for the lugs to turn in, and two bumps that click into the notches of the lugs.
+        let (cavity_d, opening_d, slot_w) = (29.0, 25.2, 11.4);
+        let (lip, cavity_h) = (1.1, 2.3);
+        let z0 = arm_top - lip - cavity_h;
+        let across = r.socket_slots == "across";
+        let cylinder = |x: f64, y: f64, d: f64, h: f64, op: &str| cylinder_step(0, false, "", [x, y, z0], d, h, None, op);
+        s.push(cylinder(head_x, 0.0, cavity_d, cavity_h, "cut"));
+        s.push(cylinder(head_x, 0.0, opening_d, lip + cavity_h + common::OVERRUN, "cut"));
+        // The slots end on the cavity's circle, where two boxes meet it.
+        for (long, wide) in [(cavity_d - 0.1, slot_w * 0.72), (cavity_d - 2.2, slot_w)] {
+            let (sx, sy) = if across { (wide, long) } else { (long, wide) };
+            let slot = Block::centred(head_x, 0.0, sx, sy, z0, arm_top + common::OVERRUN);
+            s.push(block_step(0, false, "", &slot, "cut"));
+        }
+        for side in [-1.0, 1.0] {
+            let out = side * 15.6;
+            let (x, y) = if across { (head_x + out, 0.0) } else { (head_x, out) };
+            s.push(cylinder(x, y, 3.0, cavity_h, "union"));
+        }
     }
 
     if r.action_cam_under {
@@ -180,4 +189,43 @@ pub fn reply(r: &Request, name: &str) -> Value {
         "bar_diameter_mm": r.bar_diameter,
         "arm_length_mm": r.arm_length,
     })
+}
+
+#[cfg(test)]
+mod function_tests {
+    use super::*;
+    use crate::probe::{Model, X, Y, Z};
+
+    /// A quarter-turn cleat (neck 24.9, lugs 28.6 x 11 mm, lip gap 1.5, lugs 1.85 thick) goes in and locks.
+    #[test]
+    fn computer_goes_in_and_locks() {
+        for slots in ["across", "along"] {
+            let r = request(&json!({"socket_slots": slots})).unwrap();
+            let m = Model::new(&steps(&r, 0.0), 0);
+            let head_x = 31.8 / 2.0 + 4.5 + 13.0 + r.arm_length;
+            let top = (31.8 / 2.0 + 4.5) + 5.0;
+            let (enter, locked) = if slots == "across" { (Y, X) } else { (X, Y) };
+            let at = |d: [f64; 3], out: f64, side: f64, z: f64| {
+                let e = if d == X { Y } else { X };
+                [head_x + d[0] * out + e[0] * side, d[1] * out + e[1] * side, z]
+            };
+            for s in [-1.0, 1.0] {
+                for side in [-5.4, 0.0, 5.4] {
+                    let out = (14.3_f64 * 14.3 - side * side).sqrt() * s;
+                    // Down through the entry slot to 3.35 mm.
+                    assert!(m.clear(at(enter, out, side, top - 3.34), Z, 10.0), "{slots}: cleat does not enter");
+                    // Turned: the lug is free below the lip (but for the detent) and the lip is above it.
+                    let inner = out * 0.95;
+                    assert!(m.clear(at(locked, inner, side, top - 3.34), Z, 1.84), "{slots}: lug does not turn");
+                    assert!(m.solid(at(locked, inner, side, top - 0.5)), "{slots}: nothing holds the lug");
+                }
+                assert!(m.solid(at(locked, 14.2 * s, 0.0, top - 2.3)), "{slots}: no detent");
+            }
+            for i in 0..36 {
+                let a = f64::from(i) * 10.0_f64.to_radians();
+                assert!(m.clear([head_x + 12.4 * a.cos(), 12.4 * a.sin(), top - 3.34], Z, 10.0));
+            }
+            assert!(m.solid([head_x, 0.0, top - 4.5]), "socket has a floor");
+        }
+    }
 }
