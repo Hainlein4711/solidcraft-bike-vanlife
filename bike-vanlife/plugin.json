@@ -1,7 +1,7 @@
 {
   "id": "bike-vanlife",
   "name": "Bike & Vanlife",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "min_host_version": "0.68.0",
   "description": "Parametric cycling & campervan hardware: bike out-front handlebar mounts, 64 mm bottle cage adapters, Airline/L-track fittings, MOLLE/PALS panel mounts, and vanlife tube & cup clamps.",
   "capabilities": [
@@ -96,9 +96,20 @@
             },
             "quarter_turn_head": {
               "type": "boolean",
-              "title": "Quarter-turn computer disc",
+              "title": "Quarter-turn computer socket",
               "default": true,
               "x-solidcraft-section": "Accessories"
+            },
+            "socket_slots": {
+              "type": "string",
+              "title": "Socket entry slots",
+              "default": "across",
+              "oneOf": [
+                { "const": "across", "title": "Across the arm" },
+                { "const": "along", "title": "Along the arm" }
+              ],
+              "x-solidcraft-section": "Accessories",
+              "x-solidcraft-visible-when": { "field": "quarter_turn_head", "eq": true }
             },
             "action_cam_under": {
               "type": "boolean",

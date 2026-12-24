@@ -5,6 +5,8 @@ mod bike_outfront_mount;
 mod bottle_cage_adapter;
 #[allow(dead_code)]
 mod common;
+#[cfg(test)]
+mod probe;
 mod molle_panel_adapter;
 mod van_tube_clamp;
 

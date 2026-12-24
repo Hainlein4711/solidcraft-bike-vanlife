@@ -10,9 +10,9 @@ Requires SolidCraft 0.68.0 or newer.
 
 | Tool | In the Bike & Vanlife drop-down | What it builds |
 |---|---|---|
-| Out-front mount | **Bike Handlebar Out-Front Mount** | Split `22.2–35.0 mm` handlebar clamp with forward arm, Ø 33 mm quarter-turn disc, and optional 3-prong action-cam mount |
-| Bottle cage | **Bottle Cage 64 mm Adapter** | Frame-tube saddle adapter with exact 64 mm M5 pitch for offset shift, dual side-by-side cages, or bar-clamp mounting |
-| Airline track | **Airline / L-Track Fitting** | 1–3 stud (`25 mm` pitch, Ø 19 mm base) L-track fitting as a tie-down loop, J-hook, or M5 mounting plate |
+| Out-front mount | **Bike Handlebar Out-Front Mount** | Split `22.2–35.0 mm` handlebar clamp with forward arm, Ø 35 mm quarter-turn socket for a bike computer (entry slots across or along the arm), and optional 3-prong action-cam mount |
+| Bottle cage | **Bottle Cage 64 mm Adapter** | Frame-tube saddle adapter with exact 64 mm M5 pitch for offset shift, dual side-by-side cages, or bar-clamp mounting with two slots for 20 mm straps |
+| Airline track | **Airline / L-Track Fitting** | 1–3 stud (`25 mm` pitch, Ø 19 mm base) L-track fitting as a tie-down loop, J-hook, or M5 mounting plate, with a 6.2 mm bore for a locking pin half a pitch beside a stud. **For light gear only:** a printed fitting must not secure loads or people in a moving vehicle |
 | MOLLE mount | **MOLLE / PALS Panel Mount** | Rigid 1–4 × 1–3 PALS (`38.1 × 25.4 mm`) plate with rear hook tabs as a utility plate, C-clip holder, or gear hook |
 | Tube & cup clamp | **Vanlife Tube & Cup Clamp** | Split `16–65 mm` pipe/pole clamp with flat mount, 90° dual clamp, or bottle/cup holder ring |
 

@@ -25,6 +25,8 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
 
 pub fn steps(r: &Request, ox: f64) -> Vec<Step> {
     const PITCH: f64 = 64.0;
+    /// Middle of the strap slots, beside the 28 mm wide plate.
+    const STRAP_Y: f64 = 18.0;
     let plate_l = if r.style == "offset-shift" {
         PITCH + r.offset_mm + 24.0
     } else {
@@ -54,6 +56,16 @@ pub fn steps(r: &Request, ox: f64) -> Vec<Step> {
         "union",
     ));
     idx += 1;
+
+    // Ears for two straps around the tube; they come before the saddle so that it stays open
+    if r.style == "bar-clamp" {
+        let ear = Block::centred(cx, 0.0, 26.0, plate_w + 16.0, 0.0, r.thickness);
+        s.push(block_step(0, false, "", &ear, "union"));
+        for y in [-STRAP_Y, STRAP_Y] {
+            let slot = Block::centred(cx, y, 20.4, 3.6, -common::OVERRUN, r.thickness + common::OVERRUN);
+            s.push(block_step(0, false, "", &slot, "cut"));
+        }
+    }
 
     // Frame tube saddle relief along bottom
     let tube_r = r.tube_diameter * 0.5;
@@ -131,9 +143,6 @@ pub fn steps(r: &Request, ox: f64) -> Vec<Step> {
             add_bosses(&mut s, base_x0, r.offset_mm);
         }
         _ => {
-            // Bar clamp strap ears underneath
-            let ear = Block::centred(cx, 0.0, 26.0, plate_w + 16.0, 0.0, r.thickness);
-            s.push(block_step(0, false, "", &ear, "union"));
             add_bosses(&mut s, base_x0, 0.0);
         }
     }
@@ -148,4 +157,41 @@ pub fn reply(r: &Request, name: &str) -> Value {
         "style": r.style,
         "pitch_mm": 64.0,
     })
+}
+
+#[cfg(test)]
+mod function_tests {
+    use super::*;
+    use crate::probe::{Model, X, Z};
+
+    #[test]
+    fn frame_tube_fits_the_saddle_over_the_whole_length() {
+        for style in ["offset-shift", "dual-side", "bar-clamp"] {
+            for tube in [22.0, 34.9, 60.0] {
+                let r = request(&json!({"style": style, "tube_diameter": tube})).unwrap();
+                let m = Model::new(&steps(&r, 0.0), 0);
+                let radius = tube / 2.0 - 0.02;
+                for i in -30..=30 {
+                    let y = radius * f64::from(i) / 30.0;
+                    let z = 3.0 - tube / 2.0 + (radius * radius - y * y).sqrt();
+                    if z > 0.02 {
+                        assert!(m.clear([-1.0, y, z - 0.01], X, 200.0), "{style} {tube}: tube blocked at y {y}");
+                    }
+                }
+            }
+        }
+    }
+
+    /// Both ears take a 20 mm strap.
+    #[test]
+    fn bar_clamp_has_strap_slots() {
+        let r = request(&json!({"style": "bar-clamp"})).unwrap();
+        let m = Model::new(&steps(&r, 0.0), 0);
+        for side in [-18.0, 18.0] {
+            for dx in [-9.9, 0.0, 9.9] {
+                assert!(m.clear([45.0 + dx, side, -1.0], Z, 30.0), "no slot at {side}");
+            }
+            assert!(m.solid([45.0, side * 21.0 / 18.0, 3.0]) && m.solid([45.0 + 11.5, side, 3.0]));
+        }
+    }
 }

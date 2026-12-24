@@ -1,0 +1,15 @@
+{
+  "entry": "bike-outfront-mount",
+  "params": {
+    "socket_slots": "along",
+    "action_cam_under": false
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 17877.412
+      }
+    }
+  }
+}
