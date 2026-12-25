@@ -1,7 +1,7 @@
 {
   "id": "bike-vanlife",
   "name": "Bike & Vanlife",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "min_host_version": "0.68.0",
   "description": "Parametric cycling & campervan hardware: bike out-front handlebar mounts, 64 mm bottle cage adapters, Airline/L-track fittings, MOLLE/PALS panel mounts, and vanlife tube & cup clamps.",
   "capabilities": [

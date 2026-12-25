@@ -3,33 +3,34 @@
   "id": "bike-vanlife",
   "name": "Bike & Vanlife",
   "kind": "plugin",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
-  "summary": "Parametric bike & campervan hardware: handlebar out-front mounts, 64 mm bottle cage adapters, Airline/L-track fittings, MOLLE/PALS mounts & tube/cup clamps.",
+  "summary": "Bike and camper parts to print: out-front handlebar mounts, bottle cage adapters, airline track (L-track) fittings, MOLLE mounts, tube and cup clamps.",
   "description": "README.md",
   "category": "home",
   "tags": [
     "bike",
+    "cycling",
     "vanlife",
     "camper",
     "airline-track",
     "l-track",
     "molle",
-    "handlebar",
     "bottle-cage",
-    "clamp",
-    "outdoor"
+    "handlebar-mount",
+    "3d-printing"
   ],
   "permissions": [],
   "files": [
-    { "asset": "bike-vanlife-0.2.0.zip", "role": "package" },
+    { "asset": "bike-vanlife-0.2.1.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/bike-outfront-mount.png", "role": "image" },
     { "path": "images/bottle-cage-adapter.png", "role": "image" },
     { "path": "images/airline-track-tiedown.png", "role": "image" },
     { "path": "images/airline-track-hook.png", "role": "image" },
     { "path": "images/molle-panel-adapter.png", "role": "image" },
-    { "path": "images/van-tube-clamp.png", "role": "image" }
+    { "path": "images/van-tube-clamp.png", "role": "image" },
+    { "path": "images/in-app.png", "role": "image" }
   ]
 }
