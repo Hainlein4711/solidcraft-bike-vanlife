@@ -1,0 +1,15 @@
+{
+  "entry": "van-tube-clamp",
+  "params": {
+    "mount_style": "cup-ring",
+    "tube_diameter": 65
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 66534.98
+      }
+    }
+  }
+}

@@ -58,8 +58,9 @@ pub fn steps(r: &Request, ox: f64) -> Vec<Step> {
             let cup_wall = 4.0;
             let cup_out_d = r.cup_diameter + 2.0 * cup_wall;
             let cup_cx = cx + outer_r + cup_out_d * 0.5 + 4.0;
+            // From under the tube: a large tube's round side is too far away at this height.
             let bridge = Block::new(
-                [cx + outer_r - 4.0, -9.0, 0.0],
+                [cx, -9.0, 0.0],
                 [cup_cx - cup_out_d * 0.5 + 5.0, 9.0, r.clamp_width.min(18.0)],
             );
             s.push(block_step(0, false, "", &bridge, "union"));
@@ -96,9 +97,11 @@ pub fn steps(r: &Request, ox: f64) -> Vec<Step> {
         }
         "dual-90" => {
             let second_cx = cx + outer_d + 4.0;
+            // Low enough to meet the second clamp, which is only `clamp_width` high.
+            let bridge_z = (zc - 8.0).min(r.clamp_width - 16.0).max(0.0);
             let bridge = Block::new(
-                [cx + outer_r - 4.0, -9.0, zc - 8.0],
-                [second_cx - outer_r + 4.0, 9.0, zc + 8.0],
+                [cx, -9.0, bridge_z],
+                [second_cx - outer_r + 4.0, 9.0, bridge_z + 16.0],
             );
             s.push(block_step(0, false, "", &bridge, "union"));
             s.push(cylinder_step(
@@ -125,6 +128,9 @@ pub fn steps(r: &Request, ox: f64) -> Vec<Step> {
         _ => {
             let foot = Block::centred(cx + outer_r + 12.0, 0.0, 28.0, r.clamp_width + 16.0, 0.0, 6.0);
             s.push(block_step(0, false, "", &foot, "union"));
+            // Fills the corner between the round clamp and the foot, which do not touch by themselves.
+            let web = Block::new([cx, -hy, 0.0], [cx + outer_r, hy, zc]);
+            s.push(block_step(0, false, "", &web, "union"));
             for dy in [-r.clamp_width * 0.5 - 3.0, r.clamp_width * 0.5 + 3.0] {
                 s.push(cylinder_step(
                     0,

@@ -1,0 +1,14 @@
+{
+  "entry": "van-tube-clamp",
+  "params": {
+    "mount_style": "flat-base"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 21008.51
+      }
+    }
+  }
+}
