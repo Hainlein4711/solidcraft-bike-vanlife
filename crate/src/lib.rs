@@ -5,6 +5,7 @@ mod bike_outfront_mount;
 mod bottle_cage_adapter;
 #[allow(dead_code)]
 mod common;
+mod host;
 #[cfg(test)]
 mod probe;
 mod molle_panel_adapter;
@@ -14,12 +15,12 @@ mod van_tube_clamp;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
-    use craft::plugin::commands;
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
 
     use crate::common::{self, PlanError, Step};
+    use crate::host::commands;
     use crate::{
         airline_track_fitting, bike_outfront_mount, bottle_cage_adapter, molle_panel_adapter,
         van_tube_clamp,
@@ -29,26 +30,31 @@ mod component {
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
-            let params: Value =
-                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            common::object(&params).map_err(from_plan)?;
-            let preview = params
-                .get("preview")
-                .and_then(Value::as_bool)
-                .unwrap_or(false);
-            let result = match entry.as_str() {
-                "bike-outfront-mount" => run_outfront(&params),
-                "bottle-cage-adapter" => run_bottle_cage(&params),
-                "airline-track-fitting" => run_airline(&params),
-                "molle-panel-adapter" => run_molle(&params),
-                "van-tube-clamp" => run_tube_clamp(&params),
-                other => Err(invalid("entry", format!("unknown entry: {other}"))),
-            };
-            if result.is_ok() && !preview {
-                let _ = commands::run("view.fit", "{}");
-            }
-            result
+            commands::start();
+            run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
         }
+    }
+
+    fn run_entry(entry: &str, params: &str) -> Result<String, PluginError> {
+        let params: Value =
+            serde_json::from_str(params).map_err(|e| invalid("params", e.to_string()))?;
+        common::object(&params).map_err(from_plan)?;
+        let preview = params
+            .get("preview")
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
+        let result = match entry {
+            "bike-outfront-mount" => run_outfront(&params),
+            "bottle-cage-adapter" => run_bottle_cage(&params),
+            "airline-track-fitting" => run_airline(&params),
+            "molle-panel-adapter" => run_molle(&params),
+            "van-tube-clamp" => run_tube_clamp(&params),
+            other => Err(invalid("entry", format!("unknown entry: {other}"))),
+        };
+        if result.is_ok() && !preview {
+            let _ = commands::run("view.fit", "{}");
+        }
+        result
     }
 
     fn run_steps(steps: &[Step], mut names: Vec<String>) -> Result<Vec<String>, PluginError> {
