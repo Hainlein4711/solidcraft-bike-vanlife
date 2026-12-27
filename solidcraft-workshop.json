@@ -3,7 +3,7 @@
   "id": "bike-vanlife",
   "name": "Bike & Vanlife",
   "kind": "plugin",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Bike and camper parts to print: out-front handlebar mounts, bottle cage adapters, airline track (L-track) fittings, MOLLE mounts, tube and cup clamps.",
@@ -23,7 +23,7 @@
   ],
   "permissions": [],
   "files": [
-    { "asset": "bike-vanlife-0.2.3.zip", "role": "package" },
+    { "asset": "bike-vanlife-0.2.4.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/bike-outfront-mount.png", "role": "image" },
     { "path": "images/bottle-cage-adapter.png", "role": "image" },
