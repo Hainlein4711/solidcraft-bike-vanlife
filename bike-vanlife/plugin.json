@@ -1,7 +1,7 @@
 {
   "id": "bike-vanlife",
   "name": "Bike & Vanlife",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "min_host_version": "0.68.0",
   "description": "Parametric cycling & campervan hardware: bike out-front handlebar mounts, 64 mm bottle cage adapters, Airline/L-track fittings, MOLLE/PALS panel mounts, and vanlife tube & cup clamps.",
   "capabilities": [
@@ -58,6 +58,7 @@
             "bar_preset": {
               "type": "string",
               "title": "Handlebar standard",
+              "description": "Diameter of the handlebar where the clamp sits, in mm. Choose Custom for any other size.",
               "enum": [
                 "31.8",
                 "35.0",
@@ -71,6 +72,7 @@
             "bar_diameter": {
               "type": "number",
               "title": "Handlebar diameter",
+              "description": "Measured diameter of the handlebar where the clamp sits.",
               "default": 31.8,
               "minimum": 18.0,
               "maximum": 40.0,
@@ -84,6 +86,7 @@
             "arm_length": {
               "type": "number",
               "title": "Forward reach",
+              "description": "Distance from the handlebar to the middle of the computer.",
               "default": 68.0,
               "minimum": 42.0,
               "maximum": 115.0,
@@ -93,6 +96,7 @@
             "clamp_width": {
               "type": "number",
               "title": "Clamp width",
+              "description": "Width of the clamp along the handlebar.",
               "default": 14.0,
               "minimum": 10.0,
               "maximum": 24.0,
@@ -102,12 +106,14 @@
             "quarter_turn_head": {
               "type": "boolean",
               "title": "Quarter-turn computer socket",
+              "description": "Adds the socket a bike computer turns into.",
               "default": true,
               "x-solidcraft-section": "Accessories"
             },
             "socket_slots": {
               "type": "string",
               "title": "Socket entry slots",
+              "description": "Direction in which the computer goes in before you turn it.",
               "default": "across",
               "oneOf": [
                 { "const": "across", "title": "Across the arm" },
@@ -119,6 +125,7 @@
             "action_cam_under": {
               "type": "boolean",
               "title": "Bottom 3-prong action-cam mount",
+              "description": "Adds three fingers below the arm for an action camera.",
               "default": true,
               "x-solidcraft-section": "Accessories"
             }
@@ -139,6 +146,7 @@
             "style": {
               "type": "string",
               "title": "Adapter style",
+              "description": "Moves one cage along the tube, puts two cages side by side, or fastens the plate with two straps.",
               "enum": [
                 "offset-shift",
                 "dual-side",
@@ -150,6 +158,7 @@
             "offset_mm": {
               "type": "number",
               "title": "Shift / side offset",
+              "description": "How far the cage moves along the tube, or how far each of two cages sits from the middle.",
               "default": 32.0,
               "minimum": 15.0,
               "maximum": 80.0,
@@ -159,6 +168,7 @@
             "tube_diameter": {
               "type": "number",
               "title": "Frame tube diameter",
+              "description": "Measured diameter of the frame tube. The underside of the plate follows its curve.",
               "default": 34.9,
               "minimum": 22.0,
               "maximum": 60.0,
@@ -168,6 +178,7 @@
             "thickness": {
               "type": "number",
               "title": "Plate thickness",
+              "description": "Thickness of the plate. More makes it stiffer.",
               "default": 6.5,
               "minimum": 4.5,
               "maximum": 12.0,
@@ -191,6 +202,7 @@
             "style": {
               "type": "string",
               "title": "Top attachment",
+              "description": "A loop for straps, a hook, or a plate with two screw holes. For light gear only, never to secure loads or people while driving.",
               "enum": [
                 "tie-down-loop",
                 "j-hook",
@@ -202,6 +214,7 @@
             "stud_count": {
               "type": "integer",
               "title": "L-track studs (25 mm pitch)",
+              "description": "Number of studs that go into the rail. More studs spread the load.",
               "default": 2,
               "minimum": 1,
               "maximum": 3,
@@ -210,6 +223,7 @@
             "stud_diameter": {
               "type": "number",
               "title": "Stud base diameter",
+              "description": "Diameter of the round studs. They must go through the round openings of the rail.",
               "default": 19.0,
               "minimum": 16.0,
               "maximum": 21.0,
@@ -219,6 +233,7 @@
             "neck_width": {
               "type": "number",
               "title": "Slot neck width",
+              "description": "Width of the part that slides in the slot of the rail. Choose a little less than the slot.",
               "default": 10.0,
               "minimum": 8.0,
               "maximum": 12.0,
@@ -228,6 +243,7 @@
             "rail_lip_thickness": {
               "type": "number",
               "title": "Rail lip thickness",
+              "description": "Thickness of the rail edge the studs hold on to. Measure it.",
               "default": 4.0,
               "minimum": 2.5,
               "maximum": 7.0,
@@ -251,6 +267,7 @@
             "columns": {
               "type": "integer",
               "title": "PALS columns (38.1 mm)",
+              "description": "Number of webbing columns the adapter covers, 38.1 mm each.",
               "default": 2,
               "minimum": 1,
               "maximum": 4,
@@ -259,6 +276,7 @@
             "rows": {
               "type": "integer",
               "title": "PALS rows (25.4 mm)",
+              "description": "Number of webbing rows the adapter covers, 25.4 mm each.",
               "default": 2,
               "minimum": 1,
               "maximum": 3,
@@ -267,6 +285,7 @@
             "mount_type": {
               "type": "string",
               "title": "Front attachment",
+              "description": "A plate with screw holes, a clip for a round tool, or hooks.",
               "enum": [
                 "clip-plate",
                 "flashlight-clip",
@@ -278,6 +297,7 @@
             "clip_diameter": {
               "type": "number",
               "title": "Tool / flashlight diameter",
+              "description": "Diameter of the flashlight or tool that snaps into the clip.",
               "default": 26.0,
               "minimum": 14.0,
               "maximum": 45.0,
@@ -291,6 +311,7 @@
             "panel_thickness": {
               "type": "number",
               "title": "Panel / webbing thickness",
+              "description": "Thickness of the webbing or panel the hooks reach around. Measure it.",
               "default": 3.5,
               "minimum": 1.8,
               "maximum": 8.0,
@@ -300,6 +321,7 @@
             "plate_thickness": {
               "type": "number",
               "title": "Adapter plate thickness",
+              "description": "Thickness of the adapter plate.",
               "default": 4.5,
               "minimum": 3.0,
               "maximum": 8.0,
@@ -323,6 +345,7 @@
             "tube_diameter": {
               "type": "number",
               "title": "Tube / pole diameter",
+              "description": "Measured diameter of the tube or pole.",
               "default": 25.0,
               "minimum": 16.0,
               "maximum": 65.0,
@@ -332,6 +355,7 @@
             "clamp_width": {
               "type": "number",
               "title": "Clamp width",
+              "description": "Width of the clamp along the tube. A wider clamp holds more firmly.",
               "default": 22.0,
               "minimum": 12.0,
               "maximum": 45.0,
@@ -341,6 +365,7 @@
             "wall_thickness": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the ring around the tube.",
               "default": 4.5,
               "minimum": 3.0,
               "maximum": 10.0,
@@ -350,6 +375,7 @@
             "mount_style": {
               "type": "string",
               "title": "Mount style",
+              "description": "A foot with two screw holes, a second ring for another tube, or a cup holder.",
               "enum": [
                 "flat-base",
                 "dual-90",
@@ -361,6 +387,7 @@
             "cup_diameter": {
               "type": "number",
               "title": "Cup / bottle ID",
+              "description": "Inside diameter of the cup holder. Measure the cup and add a little play.",
               "default": 76.0,
               "minimum": 55.0,
               "maximum": 105.0,
@@ -374,6 +401,7 @@
             "bolt_size": {
               "type": "string",
               "title": "Clamp bolt",
+              "description": "Size of the screw that closes the clamp.",
               "enum": [
                 "m4",
                 "m5",
