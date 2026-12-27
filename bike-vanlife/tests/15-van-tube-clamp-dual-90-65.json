@@ -1,0 +1,15 @@
+{
+  "entry": "van-tube-clamp",
+  "params": {
+    "mount_style": "dual-90",
+    "tube_diameter": 65
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 51422.22
+      }
+    }
+  }
+}
